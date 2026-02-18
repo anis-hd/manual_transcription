@@ -1,0 +1,5 @@
+{
+  "name": "AudioScript Editor",
+  "description": "A professional audio transcription tool featuring a SoundCloud-style waveform visualizer and a dual-mode JSON editor for precise transcription management.",
+  "requestFramePermissions": []
+}
