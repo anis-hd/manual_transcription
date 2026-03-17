@@ -365,10 +365,10 @@ const AudioVisualizer: React.FC<AudioVisualizerProps> = ({
 
 /* ─── Helpers ─── */
 const formatTime = (seconds: number) => {
-  if (!seconds) return '0:00';
+  if (!seconds) return '0:00.00';
   const m = Math.floor(seconds / 60);
-  const s = Math.floor(seconds % 60);
-  return `${m}:${s.toString().padStart(2, '0')}`;
+  const s = seconds % 60;
+  return `${m}:${s.toFixed(2).padStart(5, '0')}`;
 };
 
 /**

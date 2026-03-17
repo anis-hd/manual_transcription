@@ -406,6 +406,28 @@ const SpeakerDropdown: React.FC<SpeakerDropdownProps> = ({ currentSpeaker, allSp
     );
 };
 
+/* ───── Copyable Tag Component ───── */
+const CopyableTag = ({ text }: { text: string }) => {
+    const [copied, setCopied] = useState(false);
+    return (
+        <button
+            onClick={() => {
+                navigator.clipboard.writeText(text);
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+            }}
+            className={`cursor-pointer px-1.5 py-0.5 rounded border transition-colors font-mono text-[10px] ${
+                copied 
+                    ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' 
+                    : 'bg-zinc-800/50 border-zinc-700/50 text-zinc-400 hover:bg-zinc-700 hover:text-zinc-200'
+            }`}
+            title={`Copy ${text}`}
+        >
+            {text}
+        </button>
+    );
+};
+
 /* ───── Main Visual Editor ───── */
 const globalSpeakerColorMap = new Map<string, number>();
 
@@ -509,7 +531,7 @@ const VisualEditor: React.FC<VisualEditorProps> = ({ data, currentTime, onUpdate
         <div className="flex flex-col h-full rounded-xl border border-zinc-800 shadow-2xl overflow-hidden animate-fade-in-scale" style={{ backgroundColor: '#18181b' }}>
             {/* Header Bar */}
             <div className="px-5 py-3.5 border-b border-zinc-800 flex justify-between items-center shrink-0" style={{ backgroundColor: '#1c1c20' }}>
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-4 flex-wrap">
                     <div className="flex items-center gap-2">
                         <span className="text-sm font-semibold text-zinc-300">Segments</span>
                         <span className="px-2 py-0.5 rounded-full text-xs font-bold text-zinc-400 tabular-nums" style={{ backgroundColor: '#27272a' }}>
@@ -526,6 +548,14 @@ const VisualEditor: React.FC<VisualEditorProps> = ({ data, currentTime, onUpdate
                             <Users className="w-3 h-3" />
                             <span>{allSpeakers.length} speakers</span>
                         </div>
+                    </div>
+                    <div className="h-4 w-px hidden md:block" style={{ backgroundColor: '#3f3f46' }}></div>
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                        <CopyableTag text="[french]" />
+                        <CopyableTag text="[english]" />
+                        <CopyableTag text="[song]" />
+                        <CopyableTag text="[unintelligible]" />
+                        <CopyableTag text="[other_dialect]" />
                     </div>
                 </div>
 
